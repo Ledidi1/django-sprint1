@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.date }} — Блогикум{% endblock %}
+
+{% block content %}
+  <article class="post">
+    <p class="post__meta">
+      <span>{{ post.date }}</span>
+      <span>{{ post.location }}</span>
+      <span>
+        <a class="post__category"
+           href="{% url 'blog:category_posts' post.category %}">
+          {{ post.category }}
+        </a>
+      </span>
+    </p>
+    <p class="post__text">{{ post.text }}</p>
+    <a class="post__back" href="{% url 'blog:index' %}">Вернуться в ленту</a>
+  </article>
+{% endblock %}
+

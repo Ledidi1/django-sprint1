@@ -1,0 +1,256 @@
+:root {
+  --color-bg: #f4f4f8;
+  --color-surface: #ffffff;
+  --color-text: #1b1b24;
+  --color-muted: #6b6b7b;
+  --color-accent: #4f46e5;
+  --color-accent-soft: #eef0ff;
+  --color-border: #e2e2ee;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(27, 27, 36, 0.07);
+  --container: 960px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Шапка */
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.header__logo-img {
+  border-radius: 10px;
+}
+
+.header__nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.header__link {
+  color: var(--color-muted);
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.header__link:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Контент */
+.page__content {
+  flex: 1 0 auto;
+  padding-bottom: 40px;
+}
+
+.page__title {
+  margin: 0 0 24px;
+  font-size: 32px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.content p {
+  margin: 0 0 16px;
+  max-width: 68ch;
+}
+
+.rules {
+  max-width: 68ch;
+  padding-left: 22px;
+}
+
+.rules li {
+  margin-bottom: 8px;
+}
+
+/* Лента публикаций */
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.post-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 26px;
+}
+
+.post-card__meta {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.post-card__category {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.post-card__category a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-card__category a:hover {
+  text-decoration: underline;
+}
+
+.post-card__text {
+  margin: 0;
+  color: #33333f;
+  white-space: pre-line;
+}
+
+.post-card__link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post-card__link:hover {
+  text-decoration: underline;
+}
+
+/* Страница категории */
+.category-header {
+  margin-bottom: 28px;
+}
+
+/* Страница публикации */
+.post {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+.post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.post__category {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post__category:hover {
+  text-decoration: underline;
+}
+
+.post__text {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.post__back {
+  display: inline-block;
+  margin-top: 28px;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post__back:hover {
+  text-decoration: underline;
+}
+
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Подвал */
+.footer {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 20px 0;
+}
+
+.footer__text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 640px) {
+  .page__title {
+    font-size: 26px;
+  }
+
+  .post {
+    padding: 22px 18px;
+  }
+}
+

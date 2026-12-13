@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Лента записей — Блогикум{% endblock %}
+
+{% block content %}
+  <h1 class="page__title">Лента записей</h1>
+  {% if posts %}
+    <div class="post-list">
+      {% for post in posts %}
+        {% include "includes/post_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">Публикаций пока нет.</p>
+  {% endif %}
+{% endblock %}
+
