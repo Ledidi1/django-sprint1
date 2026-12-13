@@ -1,0 +1,33 @@
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Байт-код Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+local_settings.py
+
+# Тесты и линтеры
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Прекод задания — в репозиторий не попадает
+html/
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.vs/
+Thumbs.db
+.DS_Store
+*.log
+
